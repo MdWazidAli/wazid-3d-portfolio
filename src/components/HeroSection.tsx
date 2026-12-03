@@ -27,18 +27,29 @@ export default function HeroSection() {
   const rotateX = useSpring(0, { stiffness: 180, damping: 22 });
   const rotateY = useSpring(0, { stiffness: 180, damping: 22 });
 
-  function handleStageMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    rotateX.set(-y * 12);
-    rotateY.set(x * 14);
-  }
-
-  function handleStageMouseLeave() {
+  function resetPortrait() {
     setPortraitHovered(false);
     rotateX.set(0);
     rotateY.set(0);
+  }
+
+  function handlePortraitEnter(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse") return;
+    setPortraitHovered(true);
+  }
+
+  function handlePortraitLeave(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse") return;
+    resetPortrait();
+  }
+
+  function handlePortraitMouseMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rotateX.set(-py * 14);
+    rotateY.set(px * 16);
   }
 
   return (
@@ -80,24 +91,30 @@ export default function HeroSection() {
 
         {/* Centerpiece: Giant Condensed "MD WAZID ALI" + Layered Hover-Depth Portrait */}
         <div
-          onMouseEnter={() => setPortraitHovered(true)}
-          onMouseMove={handleStageMouseMove}
-          onMouseLeave={handleStageMouseLeave}
+          onPointerLeave={resetPortrait}
           className="relative my-4 flex min-h-[380px] flex-1 items-center justify-center sm:min-h-[460px] lg:min-h-[520px]"
         >
           {/* Layer 1 (z-10): Back Full "MD WAZID / ALI" Display Typography */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: "easeOut" }}
+            animate={{
+              opacity: portraitHovered ? 0.34 : 1,
+              y: portraitHovered ? -26 : 0,
+              filter: portraitHovered ? "blur(2.5px)" : "blur(0px)",
+            }}
+            transition={{
+              opacity: { duration: 0.35, ease: "easeOut" },
+              filter: { duration: 0.35, ease: "easeOut" },
+              y: { type: "spring", stiffness: 210, damping: 26 },
+            }}
             aria-hidden
             className="pointer-events-none relative z-10 flex w-full select-none flex-col items-center justify-center text-center"
           >
-            <h1 className="w-full font-serifEditorial font-semibold uppercase text-[#EAE5DC]">
-              <span className="block origin-center scale-y-[1.18] text-[13.6vw] leading-[0.86] tracking-[-0.03em] sm:text-[12.2vw] xl:text-[10.4rem]">
+            <h1 className="w-full font-serifEditorial font-semibold uppercase">
+              <span className="text-gradient-vivid block origin-center scale-y-[1.18] text-[13.6vw] leading-[0.86] tracking-[-0.03em] sm:text-[12.2vw] xl:text-[10.4rem]">
                 MD WAZID
               </span>
-              <span className="mt-2 block origin-center scale-y-[1.18] text-[16vw] leading-[0.84] tracking-[0.04em] sm:text-[14vw] xl:text-[12rem]">
+              <span className="text-gradient-vivid mt-2 block origin-center scale-y-[1.18] text-[16vw] leading-[0.84] tracking-[0.04em] sm:text-[14vw] xl:text-[12rem]">
                 ALI
               </span>
             </h1>
@@ -105,11 +122,15 @@ export default function HeroSection() {
 
           {/* Layer 2 (z-20 -> z-40 on hover): High-DPI Crisp Portrait with 3D Tilt & Rim Glow */}
           <motion.div
+            data-cursor="portrait"
+            onPointerEnter={handlePortraitEnter}
+            onPointerLeave={handlePortraitLeave}
+            onPointerMove={handlePortraitMouseMove}
             initial={{ opacity: 0, y: 26 }}
             animate={{
               opacity: 1,
-              y: portraitHovered ? -10 : 0,
-              scale: portraitHovered ? 1.06 : 1,
+              y: portraitHovered ? -12 : 0,
+              scale: portraitHovered ? 1.055 : 1,
             }}
             transition={{
               opacity: { duration: 0.75, delay: 0.12 },
@@ -121,12 +142,15 @@ export default function HeroSection() {
               rotateX,
               rotateY,
               transformPerspective: 1100,
-              filter: portraitHovered
-                ? "contrast(1.08) saturate(1.05) drop-shadow(0 0 34px rgba(234, 229, 220, 0.36)) drop-shadow(0 22px 46px rgba(0, 0, 0, 0.85))"
-                : "contrast(1.08) saturate(1.05) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.78))",
             }}
-            className="pointer-events-auto absolute bottom-0 flex h-[305px] w-[310px] cursor-pointer items-end justify-center transition-[filter] duration-300 sm:h-[385px] sm:w-[390px] lg:h-[435px] lg:w-[440px]"
+            className="portrait-host pointer-events-auto absolute bottom-0 flex h-[305px] w-[310px] cursor-pointer items-end justify-center sm:h-[385px] sm:w-[390px] lg:h-[435px] lg:w-[440px]"
           >
+            {/* Glowing rim-light aura behind the cutout portrait */}
+            <div
+              aria-hidden
+              className="portrait-aura pointer-events-none absolute inset-2 -z-10 rounded-full"
+            />
+
             <div className="relative h-full w-full">
               <Image
                 src={PERSONAL_INFO.profileImage}
@@ -135,7 +159,7 @@ export default function HeroSection() {
                 priority
                 unoptimized
                 sizes="(max-width: 640px) 310px, (max-width: 1024px) 390px, 440px"
-                className="object-contain object-bottom"
+                className="portrait-crisp object-contain object-bottom"
               />
               {/* Subtle seamless bottom blend into #121110 */}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#121110] via-[#121110]/40 to-transparent" />
@@ -145,19 +169,25 @@ export default function HeroSection() {
           {/* Layer 3 (z-30): Partial Foreground Overlap of "AZ" & "L" (Fades smoothly on Hover) */}
           <motion.div
             aria-hidden
-            animate={{ opacity: portraitHovered ? 0 : 1 }}
-            transition={{ duration: 0.28, ease: "easeOut" }}
+            animate={{
+              opacity: portraitHovered ? 0 : 1,
+              y: portraitHovered ? 18 : 0,
+            }}
+            transition={{
+              opacity: { duration: 0.32, ease: "easeOut" },
+              y: { type: "spring", stiffness: 220, damping: 26 },
+            }}
             className="pointer-events-none absolute inset-0 z-30 flex w-full select-none flex-col items-center justify-center text-center"
           >
             <div className="w-full font-serifEditorial font-semibold uppercase">
               <span className="block origin-center scale-y-[1.18] text-[13.6vw] leading-[0.86] tracking-[-0.03em] sm:text-[12.2vw] xl:text-[10.4rem]">
                 <span className="text-transparent">MD W</span>
-                <span className="text-[#EAE5DC]">AZ</span>
+                <span className="text-gradient-vivid inline-block">AZ</span>
                 <span className="text-transparent">ID</span>
               </span>
               <span className="mt-2 block origin-center scale-y-[1.18] text-[16vw] leading-[0.84] tracking-[0.04em] sm:text-[14vw] xl:text-[12rem]">
                 <span className="text-transparent">A</span>
-                <span className="text-[#EAE5DC]">L</span>
+                <span className="text-gradient-vivid inline-block">L</span>
                 <span className="text-transparent">I</span>
               </span>
             </div>

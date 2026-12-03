@@ -5,6 +5,7 @@ import {
   JetBrains_Mono,
   Space_Grotesk,
 } from "next/font/google";
+import CustomCursor from "@/components/CustomCursor";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -89,6 +90,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${bodoniModa.variable} ${greatVibes.variable} dark`}
     >
       <body className="font-sans bg-charcoal text-cream antialiased selection:bg-cream/25">
+        <CustomCursor />
         {children}
       </body>
     </html>
