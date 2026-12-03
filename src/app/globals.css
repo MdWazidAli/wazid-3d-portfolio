@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-charcoal: #121110;
+  --accent-cream: #eae5dc;
+  --accent-champagne: #d6c3b3;
+  --accent-rose: #9e515c;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #121110;
+  color: #eae5dc;
+}
+
+body {
+  background-color: #121110;
+  color: #eae5dc;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(234, 229, 220, 0.22);
+  color: #ffffff;
+}
+
+/* Sleek Matte Charcoal Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121110;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(234, 229, 220, 0.38), rgba(158, 81, 92, 0.55));
+  border-radius: 9999px;
+}
+
+/* Warm Editorial Glassmorphism */
+.glass-panel {
+  background: rgba(24, 22, 20, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(234, 229, 220, 0.1);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(234, 229, 220, 0.32);
+  box-shadow: 0 0 32px rgba(234, 229, 220, 0.08), inset 0 0 24px rgba(158, 81, 92, 0.08);
+}
+
+.text-gradient-cyber {
+  background: linear-gradient(135deg, #ffffff 0%, #eae5dc 52%, #d6c3b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

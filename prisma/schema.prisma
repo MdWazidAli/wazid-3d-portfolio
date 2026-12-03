@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  githubId    Int?     @unique
+  slug        String   @unique
+  title       String
+  description String   @db.Text
+  techStack   String[]
+  liveUrl     String?
+  githubUrl   String
+  imageUrl    String?
+  stars       Int      @default(0)
+  forks       Int      @default(0)
+  language    String?
+  featured    Boolean  @default(false)
+  source      String   @default("github")
+  syncedAt    DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("projects")
+}
+
+model Inquiry {
+  id            String    @id @default(cuid())
+  visitorName   String
+  visitorEmail  String
+  subject       String
+  message       String    @db.Text
+  aiDraftReply  String    @db.Text
+  finalReply    String?   @db.Text
+  status        String    @default("Pending")
+  notifiedOwner Boolean   @default(false)
+  repliedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("inquiries")
+}
+
+model SyncLog {
+  id           String   @id @default(cuid())
+  trigger      String
+  reposFound   Int      @default(0)
+  reposSynced  Int      @default(0)
+  status       String   @default("success")
+  details      String?  @db.Text
+  createdAt    DateTime @default(now())
+
+  @@map("sync_logs")
+}
