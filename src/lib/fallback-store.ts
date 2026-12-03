@@ -102,6 +102,15 @@ export async function createLocalInquiry(inquiry: LocalInquiry): Promise<LocalIn
   return inquiry;
 }
 
+export async function deleteLocalInquiry(id: string): Promise<boolean> {
+  const store = await readStore();
+  const remaining = store.inquiries.filter((item) => item.id !== id);
+  if (remaining.length === store.inquiries.length) return false;
+  store.inquiries = remaining;
+  await writeStore(store);
+  return true;
+}
+
 export async function updateLocalInquiry(
   id: string,
   patch: Partial<LocalInquiry>
