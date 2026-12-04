@@ -197,24 +197,25 @@ export interface PortfolioProject {
 }
 
 export const INITIAL_FEATURED_PROJECTS: PortfolioProject[] = [
-  {
-    id: "featured-exammitra",
+    {
+    id: "featured-bharat-fire-interior",
     githubId: null,
-    slug: "exammitra",
-    title: "ExamMitra",
+    slug: "bharat-fire-interior",
+    title: "Bharat Fire & Interior Services",
     description:
-      "Live Auto-Pilot Exam Platform engineered for seamless online assessments, automated evaluation pipelines, smart question banks, and real-time candidate analytics.",
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Vercel"],
-    liveUrl: "https://exammitra-bihar.vercel.app/",
-    githubUrl: "https://github.com/MdWazidAli",
+      "Full-Stack Fire Safety & Luxury Interior Design Platform featuring 22+ Indian & Western architectural layouts, real-time Project Cost Estimator, Bihar Sharif Google Maps integration, and a password-protected Owner Admin CMS.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Vercel"],
+    liveUrl: "https://vercel.app",
+    githubUrl: "https://github.com",
     imageUrl: null,
     stars: 0,
     forks: 0,
     language: "TypeScript",
     featured: true,
     source: "featured",
-    syncedAt: "2025-06-01T00:00:00.000Z",
+    syncedAt: "2026-12-04T00:00:00.000Z",
   },
+
   {
     id: "featured-movie-discovery",
     githubId: null,
