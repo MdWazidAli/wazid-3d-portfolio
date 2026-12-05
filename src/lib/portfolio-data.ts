@@ -205,8 +205,9 @@ export const INITIAL_FEATURED_PROJECTS: PortfolioProject[] = [
     description:
       "Full-Stack Fire Safety & Luxury Interior Design Platform featuring 22+ Indian & Western architectural layouts, real-time Project Cost Estimator, Bihar Sharif Google Maps integration, and a password-protected Owner Admin CMS.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Vercel"],
-    liveUrl: "https://vercel.app",
-    githubUrl: "https://github.com",
+     liveUrl: "https://bharat-fire-interior.vercel.app",
+    githubUrl: "https://github.com/MdWazidAli/bharat-fire-interior",
+
     imageUrl: null,
     stars: 0,
     forks: 0,
